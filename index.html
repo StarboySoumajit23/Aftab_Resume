@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Md Aftab | Data-Driven Software Engineer</title>
+    <meta name="description" content="Portfolio of Md Aftab, a Computer Science student specializing in AI, Machine Learning, and full-stack web development. Discover projects built with PyTorch, React, and more.">
+    <meta name="keywords" content="Md Aftab, Data Scientist, Software Engineer, Web Developer, Machine Learning, AI, Portfolio, React, PyTorch">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles & Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enable dark mode using a class
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Dark Theme Colors
+                        'eerie-black': '#1C1C1E',
+                        'arsenic': '#3A3A3C',
+                        'platinum': '#E5E5E7',
+                        'vivid-sky-blue': '#00CCFF',
+                        // Light Theme Colors
+                        'light-bg': '#F8F9FA',
+                        'light-card': '#FFFFFF',
+                        'light-text': '#212529',
+                        'light-subtext': '#495057',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Basic styling for animations */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-light-bg dark:bg-eerie-black text-light-subtext dark:text-platinum font-inter transition-colors duration-300">
+
+    <!-- Header & Navigation -->
+    <header class="bg-light-bg/80 dark:bg-eerie-black/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#home" class="text-2xl font-bold font-poppins text-light-text dark:text-white">Md Aftab</a>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#about" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">About</a>
+                        <a href="#experience" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">Experience</a>
+                        <a href="#projects" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">Projects</a>
+                        <a href="#skills" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">Skills</a>
+                        <a href="#contact" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">Contact</a>
+                    </div>
+                    <button id="theme-toggle" class="text-light-text dark:text-platinum hover:text-vivid-sky-blue transition duration-300">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                    </button>
+                    <button id="mobile-menu-button" class="md:hidden text-light-text dark:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                    
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <a href="#about" class="block py-2 text-light-subtext dark:text-platinum hover:text-vivid-sky-blue">About</a>
+                <a href="#experience" class="block py-2 text-light-subtext dark:text-platinum hover:text-vivid-sky-blue">Experience</a>
+                <a href="#projects" class="block py-2 text-light-subtext dark:text-platinum hover:text-vivid-sky-blue">Projects</a>
+                <a href="#skills" class="block py-2 text-light-subtext dark:text-platinum hover:text-vivid-sky-blue">Skills</a>
+                <a href="#contact" class="block py-2 text-light-subtext dark:text-platinum hover:text-vivid-sky-blue">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center pt-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-bold font-poppins text-light-text dark:text-white">Md Aftab</h1>
+                    <p class="text-xl md:text-2xl mt-2 font-poppins text-vivid-sky-blue">Data-Driven Software Engineer</p>
+                    <p class="mt-4 text-lg text-light-subtext dark:text-platinum">
+                        I build intelligent, full-stack applications that solve real-world problems. From intuitive user interfaces with React to powerful AI engines with PyTorch, I bring ideas to life with code.
+                    </p>
+                    <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                        <a href="#projects" class="bg-vivid-sky-blue text-eerie-black font-bold py-3 px-6 rounded-lg hover:bg-opacity-80 transition duration-300">View My Work</a>
+                        <a href="#contact" class="bg-light-text dark:bg-arsenic text-white font-bold py-3 px-6 rounded-lg hover:bg-opacity-80 transition duration-300">Get In Touch</a>
+                        <a href="NIT_AP_Resume (2).pdf" download
+                class="px-10 py-3 border rounded-full border-gray-500 bg-white flex items-center gap-2 bg-white dark:text-black">My Resume<img
+                    src="download-icon.png" alt="" class="w-4"></a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <img src="./linkdin_new.jpg" alt="Professional headshot of Md Aftab" class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover border-4 border-gray-200 dark:border-arsenic shadow-2xl ring-4 ring-gray-300/50 transform transition-transform duration-300 hover:-translate-y-1.5 hover:ring-gray-400/70" id="image">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 section-hidden">
+            <h2 class="text-4xl font-bold font-poppins text-center text-light-text dark:text-white mb-12">About Me</h2>
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-lg text-light-subtext dark:text-platinum mb-8">
+                    My fascination with technology began long before I enrolled at the National Institute of Technology Arunachal Pradesh. It started with a curiosity for how things work, which has grown into a passion for building functional and intelligent software. My goal is to not only write code but to create solutions that offer tangible value and efficiency.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mt-12 text-center">
+                <div class="bg-light-card dark:bg-arsenic p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold font-poppins text-vivid-sky-blue mb-2">AI & Machine Learning</h3>
+                    <p class="text-light-subtext dark:text-platinum">I develop and train high-performance models for tasks like computer vision and predictive analytics, achieving up to 97% accuracy in projects like my real-time Drowsiness Detection System.</p>
+                </div>
+                <div class="bg-light-card dark:bg-arsenic p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold font-poppins text-vivid-sky-blue mb-2">Full-Stack Development</h3>
+                    <p class="text-light-subtext dark:text-platinum">I build responsive and dynamic web applications from the ground up, using frameworks like React.js to create seamless user experiences and back-end tech like Firebase for robust functionality.</p>
+                </div>
+                <div class="bg-light-card dark:bg-arsenic p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold font-poppins text-vivid-sky-blue mb-2">Problem Solving</h3>
+                    <p class="text-light-subtext dark:text-platinum">With 500+ problems solved on platforms like LeetCode and CodeChef, I thrive on logical challenges and optimizing for performance, proven by my competitive rankings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 section-hidden">
+            <h2 class="text-4xl font-bold font-poppins text-center text-light-text dark:text-white mb-12">Experience</h2>
+            <div class="max-w-3xl mx-auto">
+                <div class="relative border-l-2 border-gray-200 dark:border-arsenic">
+                    <!-- Celebal Technologies -->
+                    <div class="mb-8 ml-6">
+                        <span class="absolute flex items-center justify-center w-6 h-6 bg-vivid-sky-blue rounded-full -left-3 ring-8 ring-light-bg dark:ring-eerie-black"></span>
+                        <div class="bg-light-card dark:bg-arsenic p-6 rounded-lg shadow-md">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-xl font-bold text-light-text dark:text-white">Data Science Intern</h3>
+                                <span class="text-sm text-light-subtext dark:text-platinum">Jun 2025 - Aug 2025</span>
+                            </div>
+                            <p class="text-md font-semibold text-vivid-sky-blue mb-2">Celebal Technologies</p>
+                            <p class="text-light-subtext dark:text-platinum">Enhanced business insight by developing a predictive machine learning pipeline to forecast Customer Lifetime Value (CLV). Utilized RFM features and probabilistic models to segment and understand customer behavior.</p>
+                        </div>
+                    </div>
+                    <!-- IIT Guwahati -->
+                    <div class="mb-8 ml-6">
+                        <span class="absolute flex items-center justify-center w-6 h-6 bg-vivid-sky-blue rounded-full -left-3 ring-8 ring-light-bg dark:ring-eerie-black"></span>
+                        <div class="bg-light-card dark:bg-arsenic p-6 rounded-lg shadow-md">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-xl font-bold text-light-text dark:text-white">Machine Learning Intern</h3>
+                                <span class="text-sm text-light-subtext dark:text-platinum">Dec 2024 - Jan 2025</span>
+                            </div>
+                            <p class="text-md font-semibold text-vivid-sky-blue mb-2">North East Renewable Energy Research Lab (IIT Guwahati)</p>
+                            <p class="text-light-subtext dark:text-platinum">Collaborated on a Biodegradable Waste Classification system. Engineered and tested various models, including CNNs and SVMs, achieving 94% accuracy on test data to distinguish between organic and recyclable waste.</p>
+                        </div>
+                    </div>
+                     <!-- Coding Pundits -->
+                    <div class="ml-6">
+                        <span class="absolute flex items-center justify-center w-6 h-6 bg-vivid-sky-blue rounded-full -left-3 ring-8 ring-light-bg dark:ring-eerie-black"></span>
+                        <div class="bg-light-card dark:bg-arsenic p-6 rounded-lg shadow-md">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-xl font-bold text-light-text dark:text-white">Secretary</h3>
+                                <span class="text-sm text-light-subtext dark:text-platinum">Apr 2024 - Jun 2025</span>
+                            </div>
+                            <p class="text-md font-semibold text-vivid-sky-blue mb-2">Coding Pundits, NIT AP</p>
+                            <p class="text-light-subtext dark:text-platinum">Led club initiatives, organized coding events, and mentored peers to foster a stronger coding culture within the institute.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 section-hidden">
+            <h2 class="text-4xl font-bold font-poppins text-center text-light-text dark:text-white mb-12">Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-light-card dark:bg-arsenic rounded-lg overflow-hidden shadow-md transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-poppins text-light-text dark:text-white mb-2">AI Powered Drowsiness Detection System</h3>
+                        <p class="text-light-subtext dark:text-platinum mb-4">Developed a life-saving system that detects driver fatigue in real-time with 97% accuracy, using PyTorch and YOLOv5. The system issues an alert every 5 seconds upon detecting fatigue.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">PyTorch</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">YOLOv5</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">OpenCV</span>
+                             <a href="https://github.com/mdaftab20089/Drowsiness_Detection_Project" target="_blank" rel="noopener noreferrer">
+                    <div
+                        class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+
+                        <img src="send-icon.png" alt="" class="w-5">
+                    </div>
+                    </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="bg-light-card dark:bg-arsenic rounded-lg overflow-hidden shadow-md transform hover:-translate-y-2 transition-transform duration-300">
+                    
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-poppins text-light-text dark:text-white mb-2">Software Developer Salary Prediction</h3>
+                        <p class="text-light-subtext dark:text-platinum mb-4">Designed and deployed an interactive web application using Streamlit that empowers users to predict software developer salaries based on the Stack Overflow 2020 survey data.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">Streamlit</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">Random Forest</span>
+                             <a href="https://github.com/mdaftab20089/Assignment_7" target="_blank" rel="noopener noreferrer">
+                    <div
+                        class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+
+                        <img src="send-icon.png" alt="" class="w-5">
+                    </div>
+                    </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="bg-light-card dark:bg-arsenic rounded-lg overflow-hidden shadow-md transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-poppins text-light-text dark:text-white mb-2">Silver Heights Engineering Consultants</h3>
+                        <p class="text-light-subtext dark:text-platinum mb-4">Delivered a full-stack web application with complete CRUD functionality for a Dubai-based client, enabling them to manage client registrations and expert assistance requests.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">React.js</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">Firebase</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">MongoDB</span>
+                             <a href="https://shec-alpha.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <div
+                        class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+
+                        <img src="send-icon.png" alt="" class="w-5">
+                    </div>
+                    </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="bg-light-card dark:bg-arsenic rounded-lg overflow-hidden shadow-md transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-poppins text-light-text dark:text-white mb-2">Invoice Generator WebApp</h3>
+                        <p class="text-light-subtext dark:text-platinum mb-4">Improved user efficiency by creating an automated invoice generator that reduced manual calculation errors. The tool features automated tax/discount calculations and PDF generation.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">React.js</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">Tailwind CSS</span>
+                            <span class="bg-gray-200 dark:bg-eerie-black text-vivid-sky-blue text-sm font-medium px-3 py-1 rounded-full">jsPDF</span>
+                             <a href="https://github.com/mdaftab20089/InVoiceGenerator" target="_blank" rel="noopener noreferrer">
+                    <div
+                        class="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
+
+                        <img src="send-icon.png" alt="" class="w-5">
+                    </div>
+                    </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 section-hidden">
+            <h2 class="text-4xl font-bold font-poppins text-center text-light-text dark:text-white mb-12">Skills & Expertise</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-poppins font-semibold text-vivid-sky-blue mb-4">AI & Machine Learning</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">PyTorch</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">TensorFlow</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Scikit-learn</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">OpenCV</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">YOLOv5</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Pandas</span>
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-2xl font-poppins font-semibold text-vivid-sky-blue mb-4">Web Development</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">React.js</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">JavaScript</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">HTML</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">CSS</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Tailwind CSS</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Firebase</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">MongoDB</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-poppins font-semibold text-vivid-sky-blue mb-4">Programming & Tools</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Python</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">C/C++</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Java</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">Git/GitHub</span>
+                        <span class="bg-light-card dark:bg-arsenic text-light-subtext dark:text-platinum text-lg font-medium px-4 py-2 rounded-lg shadow-sm">VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 section-hidden">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-4xl font-bold font-poppins text-light-text dark:text-white mb-4">Get In Touch</h2>
+                <p class="text-lg text-light-subtext dark:text-platinum mb-8">I'm currently seeking new opportunities and am open to collaboration. Feel free to reach out if you have a project in mind or just want to connect!</p>
+            </div>
+            
+            <form id="contact-form" class="max-w-xl mx-auto mt-8">
+                <div id="form-message" class="hidden mb-4 text-center p-3 rounded-lg"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="name" class="block mb-2 text-sm font-medium text-light-subtext dark:text-platinum">Your Name</label>
+                        <input type="text" id="name" name="name" class="bg-light-card dark:bg-arsenic border border-gray-300 dark:border-arsenic text-light-text dark:text-white text-sm rounded-lg focus:ring-vivid-sky-blue focus:border-vivid-sky-blue block w-full p-2.5" placeholder="Md Aftab" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block mb-2 text-sm font-medium text-light-subtext dark:text-platinum">Your Email</label>
+                        <input type="email" id="email" name="email" class="bg-light-card dark:bg-arsenic border border-gray-300 dark:border-arsenic text-light-text dark:text-white text-sm rounded-lg focus:ring-vivid-sky-blue focus:border-vivid-sky-blue block w-full p-2.5" placeholder="aftabrahi20089@gmail.com" required>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block mb-2 text-sm font-medium text-light-subtext dark:text-platinum">Your Message</label>
+                    <textarea id="message" name="message" rows="4" class="bg-light-card dark:bg-arsenic border border-gray-300 dark:border-arsenic text-light-text dark:text-white text-sm rounded-lg focus:ring-vivid-sky-blue focus:border-vivid-sky-blue block w-full p-2.5" placeholder="Let's collab" required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-vivid-sky-blue text-eerie-black font-bold text-lg py-3 px-8 rounded-lg hover:bg-opacity-80 transition duration-300">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-card dark:bg-arsenic mt-20 border-t border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col items-center justify-between md:flex-row">
+                <p class="text-light-subtext dark:text-platinum mb-4 md:mb-0">&copy; 2025 Md Aftab. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <!-- Replace with your actual links -->
+                    <a href=" https://github.com/mdaftab20089
+" aria-label="GitHub" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/md-aftab-aa78792a0?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app
+" aria-label="LinkedIn" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="https://leetcode.com/u/aftabrahi/" aria-label="LeetCode" class="text-light-subtext dark:text-platinum hover:text-vivid-sky-blue transition duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-1.374 1.374v8.828h-2.236V1.374A1.374 1.374 0 0 0 8.5 0H1.374A1.374 1.374 0 0 0 0 1.374v21.252A1.374 1.374 0 0 0 1.374 24h21.252A1.374 1.374 0 0 0 24 22.626V1.374A1.374 1.374 0 0 0 22.626 0H13.483zM11.247 12.41H2.748V2.748h5.752v8.288c0 .758.616 1.374 1.374 1.374h1.373zm10.005 8.842H2.748v-5.5h18.504v5.5z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.getElementsByTagName('a');
+        for (let link of mobileMenuLinks) {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        }
+
+        // Theme Toggler
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Check for saved theme in localStorage and apply it
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            // toggle icons inside button
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            // if set via local storage previously
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            // if NOT set via local storage previously
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+
+        // Reveal sections on scroll
+        const sections = document.querySelectorAll('.section-hidden');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // For a real website, you would integrate with a service like Formspree or a backend API here.
+            // For this static example, we'll just show a success message.
+            
+            formMessage.textContent = 'Thank you for your message! I will get back to you soon.';
+            formMessage.classList.remove('hidden');
+            formMessage.classList.add('bg-green-100', 'text-green-800', 'dark:bg-green-900', 'dark:text-green-200');
+            
+            contactForm.reset();
+            
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+    </script>
+
+</body>
+</html>
